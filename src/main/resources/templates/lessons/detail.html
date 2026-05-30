@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Learning App - 教材詳細</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <h1>AI Learning App</h1>
+        <nav>
+            <a href="/">教材一覧</a> | 
+            <a href="/history">学習履歴</a>
+        </nav>
+    </header>
+    <main>
+        <h2 th:text="${lesson.title}"></h2>
+        <div class="lesson-content">
+            <p th:text="${lesson.content}"></p>
+        </div>
+        <form th:action="@{/lessons/{id}/complete(id=${lesson.id})}" method="post">
+            <button type="submit">学習完了</button>
+        </form>
+        <br>
+        <a href="/">一覧に戻る</a>
+    </main>
+</body>
+</html>
